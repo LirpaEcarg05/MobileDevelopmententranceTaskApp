@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   Pressable,
-  SafeAreaView,
   StatusBar,
   StyleSheet,
   Text,
@@ -11,11 +11,11 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { usePeopleStore } from '../store/usePeopleStore';
 import { Person, RootStackParamList } from '../types';
 import { PersonCard } from '../components/PersonCard';
-import { RebelMark } from '../components/RebelMark';
 import { ScreenShell } from '../components/ScreenShell';
 
 type HomeScreenNavProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
@@ -50,9 +50,13 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <ScreenShell>
       <StatusBar barStyle="light-content" backgroundColor="#0B0F19" />
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <View style={styles.header}>
-          <RebelMark size={28} />
+          <Image
+            source={require('../../assets/icons/logo_starwars.png')}
+            style={styles.logo}
+            resizeMode="contain"
+          />
           <Text style={styles.headerTitle}>Star Wars Characters</Text>
         </View>
 
@@ -75,10 +79,13 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
 
         {isOffline && (
           <View style={styles.offlineBanner}>
-            <Text style={styles.offlineIcon}>⌁</Text>
+            <Image
+              source={require('../../assets/icons/no-wifi.png')}
+              style={styles.offlineIcon}
+              resizeMode="contain"
+            />
             <View style={styles.offlineCopy}>
               <Text style={styles.offlineTitle}>Offline Mode</Text>
-              <Text style={styles.offlineText}>Showing cached data.</Text>
             </View>
           </View>
         )}
@@ -140,6 +147,10 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginLeft: 10,
   },
+  logo: {
+    width: 34,
+    height: 34,
+  },
   searchBox: {
     height: 50,
     marginHorizontal: 16,
@@ -180,8 +191,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   offlineIcon: {
-    color: '#FFFFFF',
-    fontSize: 26,
+    width: 28,
+    height: 28,
     marginRight: 10,
   },
   offlineCopy: {

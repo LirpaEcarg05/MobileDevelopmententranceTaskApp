@@ -3,13 +3,13 @@ import {
   ActivityIndicator,
   Dimensions,
   Image,
-  SafeAreaView,
   StatusBar,
   StyleSheet,
   Text,
   ViewStyle,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
@@ -64,7 +64,7 @@ export const StarWarsSplash: React.FC = () => (
     ))}
     <View style={styles.planetShadow} />
     <View style={styles.planet} />
-    <SafeAreaView style={styles.content}>
+    <SafeAreaView style={styles.content} edges={['top', 'left', 'right', 'bottom']}>
       <View style={styles.center}>
         <Image
           source={require('../../assets/icons/star_wars.png')}

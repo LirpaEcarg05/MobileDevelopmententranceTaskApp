@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Image, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Person } from '../types';
 
 interface PersonCardProps {
@@ -11,8 +11,11 @@ export const PersonCard: React.FC<PersonCardProps> = ({ person, onPress }) => {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.75}>
       <View style={styles.avatarCircle}>
-        <View style={styles.avatarHead} />
-        <View style={styles.avatarBody} />
+        <Image
+          source={require('../../assets/icons/user.png')}
+          style={styles.avatarIcon}
+          resizeMode="contain"
+        />
       </View>
       <View style={styles.info}>
         <Text style={styles.name}>{person.name}</Text>
@@ -51,20 +54,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#FFFFFF22',
   },
-  avatarHead: {
-    position: 'absolute',
-    top: 8,
-    width: 15,
-    height: 15,
-    borderRadius: 8,
-    backgroundColor: '#AAB2C0',
-  },
-  avatarBody: {
-    width: 34,
-    height: 18,
-    borderTopLeftRadius: 18,
-    borderTopRightRadius: 18,
-    backgroundColor: '#AAB2C0',
+  avatarIcon: {
+    width: 42,
+    height: 42,
+    tintColor: '#AAB2C0',
   },
   info: {
     flex: 1,

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppNavigator } from './src/navigation/AppNavigator';
 import { StarWarsSplash } from './src/components/StarWarsSplash';
 
@@ -13,9 +14,9 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (showIntro) {
-    return <StarWarsSplash />;
-  }
-
-  return <AppNavigator />;
+  return (
+    <SafeAreaProvider>
+      {showIntro ? <StarWarsSplash /> : <AppNavigator />}
+    </SafeAreaProvider>
+  );
 }

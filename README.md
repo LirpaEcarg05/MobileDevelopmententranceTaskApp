@@ -28,7 +28,8 @@ npm start
 Run on Android:
 
 ```bash
-npm run android
+npm run android or 
+npx expo run:android
 ```
 
 Run on iOS:

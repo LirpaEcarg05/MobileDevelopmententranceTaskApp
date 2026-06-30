@@ -1,13 +1,14 @@
 import React from 'react';
 import {
+  Image,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../types';
@@ -61,7 +62,7 @@ export const DetailScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <ScreenShell>
       <StatusBar barStyle="light-content" backgroundColor="#0B0F19" />
-      <SafeAreaView style={styles.container}>
+      <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
         <View style={styles.topBar}>
           <Pressable style={styles.iconButton} onPress={navigation.goBack} hitSlop={10}>
             <Text style={styles.backIcon}>‹</Text>
@@ -75,8 +76,11 @@ export const DetailScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.hero}>
             <View style={styles.avatarRing}>
               <View style={styles.avatar}>
-                <View style={styles.avatarHead} />
-                <View style={styles.avatarBody} />
+                <Image
+                  source={require('../../assets/icons/user.png')}
+                  style={styles.avatarIcon}
+                  resizeMode="contain"
+                />
               </View>
             </View>
             <Text style={styles.name}>{person.name}</Text>
@@ -155,20 +159,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     overflow: 'hidden',
   },
-  avatarHead: {
-    position: 'absolute',
-    top: 25,
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#B6BCC8',
-  },
-  avatarBody: {
-    width: 92,
-    height: 58,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
-    backgroundColor: '#B6BCC8',
+  avatarIcon: {
+    width: 110,
+    height: 110,
+    tintColor: '#B6BCC8',
   },
   name: {
     color: '#FFFFFF',
