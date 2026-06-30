@@ -1,20 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { AppNavigator } from './src/navigation/AppNavigator';
+import { StarWarsSplash } from './src/components/StarWarsSplash';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [showIntro, setShowIntro] = useState(true);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 1800);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (showIntro) {
+    return <StarWarsSplash />;
+  }
+
+  return <AppNavigator />;
+}
